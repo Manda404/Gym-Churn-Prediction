@@ -1,8 +1,9 @@
 # src/churn_gym/application/use_cases/build_features.py
-from typing import Iterable,  List
-from churn_gym.domain.interfaces.feature_engineering_pipeline import FeatureEngineeringPipeline
-from churn_gym.domain.entities.member_record import MemberRecord
+from typing import Iterable, List
+
 from churn_gym.domain.entities.feature_vector import FeatureVector
+from churn_gym.domain.entities.member_record import MemberRecord
+from churn_gym.domain.interfaces.feature_engineering_pipeline import FeatureEngineeringPipeline
 
 
 class BuildFeaturesUseCase:

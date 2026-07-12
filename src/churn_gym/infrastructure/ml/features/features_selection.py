@@ -1,32 +1,18 @@
-# src/churn_gym/infrastructure/ml/features
-# Liste des variables numériques (en excluant la target 'churn')
-NUMERICAL_FEATURES = [
-    'age', 
-    'avg_workout_duration_min', 
-    'avg_calories_burned', 
-    'total_weight_lifted_kg', 
-    'visits_per_month', 
-    'tenure_days', 
-    'days_since_last_visit', 
-    'calories_per_minute', 
-    'weight_per_visit', 
-    'attendance_rate', 
-    'recency_frequency_score', 
-    'weight_intensity'
-]
+# src/churn_gym/infrastructure/ml/features/features_selection.py
+"""
+Feature contract, loaded from configs/features.yaml — the single source of
+truth for which columns feed the model. Editing the feature list is a config
+change, not a code change; every call site (CatBoostTrainer, CatBoostPredictor,
+notebooks) imports the constants below, so nothing else needs to change.
+"""
+from churn_gym.infrastructure.utils.config_loader import load_yaml_config
+from churn_gym.infrastructure.utils.root_finder import get_repository_root
 
-# Liste des variables catégorielles (en excluant 'member_id' qui est un identifiant)
-CATEGORICAL_FEATURES = [
-    'gender', 
-    'membership_type', 
-    'favorite_exercise', 
-    'visit_recency_bucket', 
-    'tenure_bucket'
-]
+_config = load_yaml_config(get_repository_root() / "configs" / "features.yaml")
 
-# Colonnes à exclure lors de l'entraînement
-ID_COLUMN = 'member_id'
-TARGET_COLUMN = 'churn'
+NUMERICAL_FEATURES = list(_config["numerical_features"])
+CATEGORICAL_FEATURES = list(_config["categorical_features"])
+ID_COLUMN = _config["id_column"]
+TARGET_COLUMN = _config["target_column"]
 
-# Combinaison pour l'ordre complet des colonnes
 FEATURES_ALL = NUMERICAL_FEATURES + CATEGORICAL_FEATURES

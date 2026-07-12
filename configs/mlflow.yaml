@@ -1,0 +1,3 @@
+experiments:
+  production: churn_gym
+  sandbox_test: test_log

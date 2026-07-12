@@ -1,5 +1,5 @@
-from loguru import logger
 from churn_gym.domain.interfaces.logger import Logger
+from loguru import logger
 
 
 class LoguruLogger(Logger):

@@ -1,18 +1,22 @@
 # src/churn_gym/domain/interfaces/model_predictor.py
-from typing import List
 from abc import ABC, abstractmethod
+from typing import List
+
 from churn_gym.domain.entities.feature_vector import FeatureVector
-from churn_gym.domain.entities.prediction import Prediction
 
 
 class ModelPredictor(ABC):
 
     @abstractmethod
-    def score(self, features: List[FeatureVector]) -> List[Prediction]:
+    def score(self, features: List[FeatureVector]) -> List[float]:
         """
-        Compute churn / risk scores from domain feature vectors.
+        Compute raw churn probabilities from domain feature vectors.
+
+        Turning a probability into a `Prediction` (label, risk level,
+        threshold used) is `PredictUseCase`'s job, via `ThresholdService` —
+        this port only returns the model's raw scores.
 
         Returns:
-            List[Prediction]: probability, score, priority, decision
+            List[float]: churn probability per feature vector, in [0, 1]
         """
         pass

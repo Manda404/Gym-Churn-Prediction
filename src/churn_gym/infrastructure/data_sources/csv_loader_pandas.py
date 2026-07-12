@@ -1,7 +1,8 @@
 # src/churn_gym/infrastructure/data_sources/csv_loader_pandas.py
-import pandas as pd
 from datetime import datetime
 from typing import List
+
+import pandas as pd
 
 from churn_gym.domain.entities.raw_member_record import RawMemberRecord
 from churn_gym.domain.interfaces.dataset_repository import DatasetRepository

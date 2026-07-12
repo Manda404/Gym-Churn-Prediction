@@ -1,2 +1,7 @@
 model:
   type: catboost
+
+decision:
+  threshold: 0.5
+  medium_risk: 0.35
+  high_risk: 0.7

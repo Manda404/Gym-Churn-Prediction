@@ -137,7 +137,7 @@ class MLflowSetupError(ChurnGymError):
 # ============================================================
 
 __all__ = [
-    "BaseAppError",
+    "ChurnGymError",
     "ConfigLoadingError",
     "LoggerInitializationError",
     "DatasetLoadingError",

@@ -1,9 +1,9 @@
 import sys
 from pathlib import Path
-from loguru import logger
 
 from churn_gym.infrastructure.utils.config_loader import load_yaml_config
 from churn_gym.infrastructure.utils.root_finder import get_repository_root
+from loguru import logger
 
 
 def configure_logging(env: str = "dev") -> None:

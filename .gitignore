@@ -1,9 +1,8 @@
-notebooks/catboost_info
+catboost_info
 .venv
 __pycache__
-tests
-poetry.lock
-
-src/churn_gym/presentation/api
+.coverage
+.pytest_cache
+htmlcov
 
 artifacts/*

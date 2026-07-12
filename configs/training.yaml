@@ -1,0 +1,30 @@
+catboost:
+  iterations: 300
+  learning_rate: 0.01
+  depth: 6
+  loss_function: Logloss
+  eval_metric: Logloss
+  random_seed: 42
+  verbose: false
+
+split:
+  train_size: 0.6
+  calibration_size: 0.2
+  test_size: 0.2
+  random_state: 42
+  stratify: true
+
+calibration:
+  n_bins: 5
+  method: platt
+
+preprocessing:
+  column_drop_threshold: 0.4
+
+realtime_simulation:
+  api_host: 127.0.0.1
+  api_port: 8001
+  min_delay_seconds: 1.0
+  max_delay_seconds: 30.0
+  timeout_seconds: 10.0
+  random_seed: 42

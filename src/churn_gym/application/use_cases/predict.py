@@ -1,5 +1,6 @@
 # src/churn_gym/application/use_cases/predict.py
 from typing import List
+
 from churn_gym.domain.entities.feature_vector import FeatureVector
 from churn_gym.domain.entities.prediction import Prediction
 from churn_gym.domain.interfaces.model_predictor import ModelPredictor

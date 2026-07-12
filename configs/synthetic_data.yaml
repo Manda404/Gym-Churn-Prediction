@@ -1,0 +1,6 @@
+synthetic:
+  n_rows: 10000
+  random_seed: 42
+  source_filename: gym_churn.csv
+  synthetic_filename: gym_churn_synthetic.csv
+  merged_filename: gym_churn_merged.csv

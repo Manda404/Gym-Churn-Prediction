@@ -1,9 +1,11 @@
 from __future__ import annotations
+
 from pathlib import Path
 from typing import Any, Dict
-import yaml
-from .exceptions import ConfigLoadingError
 
+import yaml
+
+from .exceptions import ConfigLoadingError
 
 
 def load_yaml_config(path: str | Path) -> Dict[str, Any]:

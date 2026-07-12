@@ -3,3 +3,4 @@ paths:
   models_dir: artifacts/models
   reports_dir: artifacts/reports
   logger_dir: logs
+  production_logs_dir: data/production_logs

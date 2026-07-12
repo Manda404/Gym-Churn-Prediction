@@ -12,7 +12,7 @@ python = ">=3.10,<3.13"
 # =========================
 # Core scientific stack
 # =========================
-numpy = "^1.26"
+numpy = "^2.1"
 pandas = "^2.1"
 
 # =========================
@@ -58,6 +58,14 @@ loguru = "^0.7"
 # =========================
 typing-extensions = "^4.10"
 seaborn = "^0.13.2"
+plotly = "^6.5.0"
+
+# =========================
+# Feature engineering
+# =========================
+# Requires Python >=3.11: narrower than the project's own >=3.10 floor, so it's
+# scoped with a python marker instead of raising the whole project's minimum.
+autocarver = { version = "^7.5.2", python = ">=3.11,<3.13" }
 
 [tool.poetry.extras]
 xgboost = ["xgboost"]

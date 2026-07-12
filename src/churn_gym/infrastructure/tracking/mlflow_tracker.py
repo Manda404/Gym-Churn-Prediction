@@ -5,8 +5,8 @@ from typing import Any, Mapping
 import mlflow
 
 from churn_gym.domain.interfaces.experiment_tracker import ExperimentTracker
-from churn_gym.infrastructure.tracking.mlflow_setup import MLflowConfigurator
 from churn_gym.infrastructure.logging.loguru_logger import LoguruLogger
+from churn_gym.infrastructure.tracking.mlflow_setup import MLflowConfigurator
 from churn_gym.infrastructure.utils.exceptions import MLflowSetupError
 
 

@@ -1,0 +1,32 @@
+target_column: churn
+id_column: member_id
+
+numerical_features:
+  - age
+  - avg_workout_duration_min
+  - avg_calories_burned
+  - total_weight_lifted_kg
+  - visits_per_month
+  - tenure_days
+  - days_since_last_visit
+  - calories_per_minute
+  - weight_per_visit
+  - attendance_rate
+  - recency_frequency_score
+  - weight_intensity
+  - membership_age_days
+  - inactivity_ratio
+  - expected_visit_interval_days
+  - monthly_training_minutes
+  - monthly_calorie_load
+  - membership_commitment_months
+  - missing_profile_count
+
+categorical_features:
+  - gender
+  - membership_type
+  - favorite_exercise
+  - visit_recency_bucket
+  - tenure_bucket
+  - age_group
+  - visit_frequency_bucket

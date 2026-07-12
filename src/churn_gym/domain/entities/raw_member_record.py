@@ -1,7 +1,7 @@
 # src/churn_gym/domain/entities/raw_member_record.py
 from dataclasses import dataclass
-from typing import Optional
 from datetime import date
+from typing import Optional
 
 
 @dataclass(frozen=True)
