@@ -6,23 +6,22 @@ from mlflow.tracking import MlflowClient
 
 from churn_gym.infrastructure.logging.loguru_logger import LoguruLogger
 from churn_gym.infrastructure.utils.exceptions import MLflowSetupError
+from churn_gym.infrastructure.utils.root_finder import get_repository_root
 
 
 class MLflowConfigurator:
     """
-    Configure et initialise MLflow sur la plateforme partagée entre tous les
-    projets locaux (voir docs/mlflow-plateforme-partagee.md).
+    Configure et initialise MLflow avec un stockage propre à ce projet
+    (voir docs/mlflow-local.md).
 
-    Le stockage (base SQLite + artefacts) vit hors de ce dépôt, dans le
-    dossier utilisateur `~/.mlflow` (ou `MLFLOW_HOME` si défini) :
+    Le stockage (base SQLite + artefacts) vit dans le dépôt, sous `mlruns/`
+    (ignoré par Git), ou sous `MLFLOW_HOME` si défini :
 
-        MLFLOW_HOME=~/.mlflow
-        MLFLOW_TRACKING_URI=sqlite:////Users/<user>/.mlflow/mlflow.db
-        MLFLOW_ARTIFACT_URI=file:///Users/<user>/.mlflow/artifacts
+        <projet>/mlruns/mlflow.db
+        <projet>/mlruns/artifacts
 
     `MLFLOW_TRACKING_URI` / `MLFLOW_ARTIFACT_URI` peuvent surcharger ces
-    valeurs par défaut (ex. bascule future vers un serveur distant, section 13
-    de la note de référence).
+    valeurs par défaut (ex. bascule vers un serveur distant ou Databricks).
 
     Responsabilité :
     - Résoudre l'URI de tracking et l'URI des artefacts (défauts partagés ou overrides)
@@ -33,7 +32,9 @@ class MLflowConfigurator:
     def __init__(self):
         self.logger = LoguruLogger()
 
-        mlflow_home = Path(os.environ.get("MLFLOW_HOME", str(Path.home() / ".mlflow"))).expanduser()
+        mlflow_home = Path(
+            os.environ.get("MLFLOW_HOME", str(get_repository_root() / "mlruns"))
+        ).expanduser()
         default_database = mlflow_home / "mlflow.db"
         default_artifacts = mlflow_home / "artifacts"
 

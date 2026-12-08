@@ -1,9 +1,8 @@
-"""Start the shared local MLflow server used by all projects.
+"""Start this project's MLflow server on its own store and port.
 
-The backend (SQLite database + artifacts) lives outside this repository, in
-the user's home folder, so every local project (churn_gym, health_lifestyle_diabetes,
-etc.) reads and writes to the same MLflow instance. See
-docs/mlflow-plateforme-partagee.md for the full rationale.
+The backend (SQLite database + artifacts) lives inside this repository, under
+mlruns/ (ignored by Git), so runs never mix with other projects. See
+docs/mlflow-local.md.
 
 Always runs with a single worker: with a SQLite backend, each extra worker
 opens its own set of connections and leaks file descriptors until the
@@ -20,7 +19,7 @@ from pathlib import Path
 
 def main() -> int:
     mlflow_home = Path(
-        os.getenv("MLFLOW_HOME", Path.home() / ".mlflow")
+        os.getenv("MLFLOW_HOME", Path(__file__).resolve().parents[1] / "mlruns")
     ).expanduser().resolve()
     mlflow_home.mkdir(parents=True, exist_ok=True)
     artifacts = mlflow_home / "artifacts"
@@ -38,11 +37,11 @@ def main() -> int:
         "--host",
         os.getenv("MLFLOW_HOST", "127.0.0.1"),
         "--port",
-        os.getenv("MLFLOW_PORT", "5000"),
+        os.getenv("MLFLOW_PORT", "5001"),
         "--workers",
         "1",
     ]
-    print(f"Shared MLflow home: {mlflow_home}")
+    print(f"Project MLflow home: {mlflow_home}")
     print(f"UI: http://{os.getenv('MLFLOW_HOST', '127.0.0.1')}:{os.getenv('MLFLOW_PORT', '5000')}")
     return subprocess.call(command)
 

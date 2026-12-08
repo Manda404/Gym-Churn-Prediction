@@ -15,7 +15,7 @@ class ApiServerLauncher:
     Starts a FastAPI app (given as a `module.path:attribute` uvicorn target)
     as a background subprocess and waits for `/health` to respond — the same
     "start it if it's not already running, then poll /health" pattern
-    `notebooks/00_sanity_check.ipynb` uses for the shared MLflow UI.
+    `notebooks/00_sanity_check.ipynb` uses for the project MLflow UI.
     """
 
     def __init__(
